@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Car Showcase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- WebGL Support Check -->
+    <div id="webgl-error" class="hidden">
+        <div class="error-content">
+            <h2>WebGL Not Supported</h2>
+            <p>Your browser doesn't support WebGL. Please use a modern browser like Chrome, Firefox, or Edge.</p>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p class="loader-text">Loading 3D Models...</p>
+            <p class="loader-percentage">0%</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">🚗</span>
+            <h1>3D Car Showcase</h1>
+        </div>
+        <button id="autoplay-toggle" class="autoplay-btn" title="Toggle Auto-Play">
+            <span class="autoplay-icon">▶</span>
+            <span class="autoplay-text">Auto-Play</span>
+        </button>
+    </header>
+
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container">
+        <canvas id="three-canvas"></canvas>
+    </div>
+
+    <!-- Hotspot Info Card -->
+    <div id="hotspot-card" class="hotspot-card hidden">
+        <h3 class="hotspot-title"></h3>
+        <p class="hotspot-text"></p>
+    </div>
+
+    <!-- Bottom Control Panel -->
+    <div class="control-panel">
+        <div class="car-info">
+            <h2 id="car-title" class="car-title">Loading...</h2>
+            <p id="car-description" class="car-description">Please wait while we load the models</p>
+        </div>
+        
+        <div class="controls">
+            <button id="prev-btn" class="nav-btn" title="Previous">
+                <span>◀</span>
+            </button>
+            
+            <div class="progress-dots" id="progress-dots">
+                <!-- Dots will be generated dynamically -->
+            </div>
+            
+            <button id="next-btn" class="nav-btn" title="Next">
+                <span>▶</span>
+            </button>
+        </div>
+        
+        <button id="explore-btn" class="explore-btn">
+            <span>🔄</span>
+            <span>Explore 360°</span>
+        </button>
+    </div>
+
+    <!-- Three.js Libraries from CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    
+    <!-- Main Application Script -->
+    <script type="module" src="main.js"></script>
+</body>
+</html>
